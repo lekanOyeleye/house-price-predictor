@@ -1,31 +1,15 @@
 apiVersion: v1
 kind: Service
 metadata:
-  creationTimestamp: "2026-11-22T10:23:23Z"
+  name: model
   labels:
     app: model
-  name: model
-  namespace: default
-  resourceVersion: "52332"
-  uid: c4feed33-56fb-49d2-85d0-43615ad35567
 spec:
-  clusterIP: 10.96.138.200
-  clusterIPs:
-  - 10.96.138.200
-  externalTrafficPolicy: Cluster
-  internalTrafficPolicy: Cluster
-  ipFamilies:
-  - IPv4
-  ipFamilyPolicy: SingleStack
-  ports:
-  - name: "8000"
-    nodePort: 30100
-    port: 8000
-    protocol: TCP
-    targetPort: 8000
+  type: NodePort
   selector:
     app: model
-  sessionAffinity: None
-  type: NodePort
-status:
-  loadBalancer: {}
+  ports:
+  - name: "8000"
+    port: 8000
+    targetPort: 8000
+    nodePort: 30100
