@@ -1,6 +1,6 @@
 services:
   fastapi: 
-    image: consolejay/fastapi:dev
+    image: consolejay/house-price-model:latest
     build: 
       context: .
       dockerfile: Dockerfile
