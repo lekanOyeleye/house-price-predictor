@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: streamlit
-        image: consolejay/streamlit:v2
+        image: consolejay/streamlit:dev
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8501
